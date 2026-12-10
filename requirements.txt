@@ -1,0 +1,14 @@
+pandas
+numpy
+scikit-learn
+psycopg2-binary
+SQLAlchemy
+matplotlib
+streamlit
+joblib
+Flask
+flasgger
+altair
+requests
+Pillow
+python-dotenv
