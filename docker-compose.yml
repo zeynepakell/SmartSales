@@ -1,9 +1,10 @@
-
 services:
   db:
     image: postgres:18
     container_name: smartsales_db
     restart: always
+    ports:
+      - "5433:5432"
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}

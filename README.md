@@ -2,13 +2,11 @@
 
 ## PostgreSQL ve Makine Öğrenmesi Tabanlı Satış Tahmin Sistemi
 
-SmartSales, geçmiş satış verilerini kullanarak mağaza ve ürün bazında satış tahminleri gerçekleştiren bir makine öğrenmesi projesidir.
+SmartSales, geçmiş satış verilerini kullanarak mağaza ve ürün bazında satış tahminleri gerçekleştiren bir makine öğrenmesi projesidir
 
 ## Projenin Amacı
 
-Bu projenin amacı, PostgreSQL veritabanında saklanan satış verilerini Python ve makine öğrenmesi kullanarak analiz etmek ve satış değerlerini tahmin etmektir.
-
-Proje içerisinde veritabanı ile makine öğrenmesi modeli arasında iki yönlü veri akışı sağlanmıştır. Satış verileri PostgreSQL üzerinden modele aktarılmakta, modelin ürettiği tahmin sonuçları ise tekrar PostgreSQL veritabanına kaydedilmektedir.
+Bu projenin amacı PostgreSQL veritabanında saklanan satış verilerini Python ve makine öğrenmesi kullanarak analiz etmek ve satış değerlerini tahmin etmek proje içerisinde veritabanı ile makine öğrenmesi modeli arasında iki yönlü veri akışı sağlanmıştır. Satış verileri PostgreSQL üzerinden modele aktarılmakta, modelin ürettiği tahmin sonuçları ise tekrar PostgreSQL veritabanına kaydedilmektedir.
 
 ## Kullanılan Teknolojiler
 
@@ -54,9 +52,6 @@ Model performans sonuçları:
 | RMSE | 9.21 |
 | R² | 0.915 |
 
-## Sistem Mimarisi
-
-```text
 Kaggle Veri Seti
        ↓
 PostgreSQL
@@ -71,8 +66,9 @@ Satış Tahminleri
        ↓
 PostgreSQL
        ↓
+Flask REST API
+       ↓
 Streamlit Dashboard
-```
 
 ## Veritabanı
 
@@ -94,23 +90,34 @@ Streamlit kullanılarak geliştirilen arayüz üzerinden:
 - Mağaza ve ürün bazında filtreleme yapılabilir.
 - Gerçek satış ve tahmin değerleri karşılaştırılabilir.
 
-## Proje Klasör Yapısı
-
-```text
 SmartSales/
-├── data/
-│   └── train.csv
+│
+├── backend/
+│   ├── api.py
+│   └── data/
+│       └── train.csv
+│
+├── docs/
+│   ├── SmartSales_Raporu.pdf
+│   └── system_architecture.md
+│
 ├── models/
 │   └── random_forest_model.pkl
+│
 ├── screenshots/
+│
 ├── sql/
 │   ├── create_tables.sql
 │   └── create_indexes.sql
+│
 ├── src/
 │   ├── app.py
 │   ├── database.py
 │   ├── load_data.py
 │   └── train_model.py
-├── requirements.txt
-└── README.md
-```
+│
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── README.md
+└── requirements.txt
